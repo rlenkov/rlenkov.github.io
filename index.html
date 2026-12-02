@@ -24,12 +24,14 @@
 <body>
   <div class="content">
     <main class="main">
-      <img class="profile-picture" src="profilepic.webp" alt="Portrait of Richard Lenkovits"
-        width="384" height="512" />
+      <img class="profile-picture" src="profilepic.webp" alt="Portrait of Richard Lenkovits" width="384" height="512" />
       <h1>Hey, I'm <b>Richard!</b><span class="animated-hand">👋</span></h1>
       <p>
         A proactive and constantly curious techie who enjoys
-        fiddling with code and writing stories.
+        fiddling with code and looking inside machines to see how they work.
+      </p>
+      <p>
+        Currently based in: 🇭🇺 Hungary, Budapest
       </p>
       <p>
         I have always been a bold and diligent fellow who loves to create
@@ -45,16 +47,18 @@
       <section aria-labelledby="skills-heading">
         <h2 id="skills-heading">Here are some keywords that describe what I do:</h2>
         <div class="skills">
-          <p><b>Cloud and DevOps:</b> AWS, Kubernetes, Helm, Docker, Ansible, CI/CD,
-            Jenkins, pipelines, Job DSL, Spinnaker</p>
+          <p><b>AI:</b> Agentic Workflows, Hermes, Copilot, MCP, A2A, Sandboxing.</p>
+          <p><b>Cloud and DevOps:</b> Cloud, Linux, Security and Compliance, CI/CD, Kubernetes, Helm, Docker, Ansible,
+            Grafana,
+            Kibana, Prometheus, Victoria, ArgoCD, Gitlab CI, Jenkins, Job DSL,
+            Spinnaker.</p>
           <p><b>Development:</b> Python, Bash, JavaScript, TypeScript, React, Groovy,
-            Erlang, Java, Perl, APIs, Apache Ant, Bazel, Make, CMake</p>
+            Erlang, Java, Perl, APIs, Apache Ant, Bazel, Make, CMake.</p>
           <p><b>Beyond tech:</b> woodwork, masonry, printer support, dog whispering,
             fantasy writing, hotel catering, D&amp;D DM duty, cigar connoisseur, etc.</p>
         </div>
       </section>
-      <p class="signature">I used to have a flashier website but now that I mostly do DevOps I realized there's no need for me to
-        jump hoops in javascript and css. I always appreciated simplicity. ✨</p>
+      <p class="signature">I'm a person that solves problems, if you need someone like that hit me up! ✨</p>
       <hr />
       <footer>
         <p><b>Get in touch</b>: <button class="copy-email" type="button"
@@ -64,30 +68,30 @@
   </div>
   <div class="copy-feedback" role="status" aria-live="polite"></div>
   <script>
-    const emailButton = document.querySelector('.copy-email');
-    const feedback = document.querySelector('.copy-feedback');
-    let feedbackTimeout;
+    const emailButton = document.querySelector('.copy-email')
+    const feedback = document.querySelector('.copy-feedback')
+    let feedbackTimeout
 
     emailButton.addEventListener('click', async (event) => {
-      const bounds = emailButton.getBoundingClientRect();
-      const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
-      const y = event.detail ? event.clientY : bounds.top;
+      const bounds = emailButton.getBoundingClientRect()
+      const x = event.detail ? event.clientX : bounds.left + bounds.width / 2
+      const y = event.detail ? event.clientY : bounds.top
 
       try {
-        await navigator.clipboard.writeText(emailButton.textContent.trim());
-        feedback.textContent = 'Copied to clipboard';
+        await navigator.clipboard.writeText(emailButton.textContent.trim())
+        feedback.textContent = 'Copied to clipboard'
       } catch (error) {
-        feedback.textContent = 'Could not copy. Please copy the address manually.';
+        feedback.textContent = 'Could not copy. Please copy the address manually.'
       }
 
-      clearTimeout(feedbackTimeout);
-      feedback.classList.add('visible');
-      feedback.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - feedback.offsetWidth - 8))}px`;
-      feedback.style.top = `${Math.max(8, Math.min(y + 12, window.innerHeight - feedback.offsetHeight - 8))}px`;
+      clearTimeout(feedbackTimeout)
+      feedback.classList.add('visible')
+      feedback.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - feedback.offsetWidth - 8))}px`
+      feedback.style.top = `${Math.max(8, Math.min(y + 12, window.innerHeight - feedback.offsetHeight - 8))}px`
       feedbackTimeout = setTimeout(() => {
-        feedback.classList.remove('visible');
-        feedback.textContent = '';
-      }, 3000);
+        feedback.classList.remove('visible')
+        feedback.textContent = ''
+      }, 3000)
     });
   </script>
 </body>
