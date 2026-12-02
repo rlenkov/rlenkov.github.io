@@ -5,11 +5,16 @@
   <title>Richard Lenkovits | Software Developer</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description"
+    content="Richard Lenkovits is a software developer building cloud-native infrastructure, with experience in DevOps and web development." />
   <meta property="og:title" content="Richard Lenkovits | Software Developer" />
-  <meta property="og:type" content="Introduction" />
+  <meta property="og:description"
+    content="Software developer building cloud-native infrastructure, with experience in DevOps and web development." />
+  <meta property="og:type" content="website" />
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 110 110%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
   <meta property="og:url" content="https://rlenkov.github.io/" />
+  <link rel="canonical" href="https://rlenkov.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -18,7 +23,9 @@
 
 <body>
   <div class="content">
-    <div class="main">
+    <main class="main">
+      <img class="profile-picture" src="profilepic.webp" alt="Portrait of Richard Lenkovits"
+        width="384" height="512" />
       <h1>Hey, I'm <b>Richard!</b><span class="animated-hand">👋</span></h1>
       <p>
         A proactive and constantly curious techie who enjoys
@@ -35,24 +42,54 @@
         usually involved in all parts of the development lifecycle. I also
         do/did some web development as a side hustle.
       </p>
-      <p class="skills-title">
-        <b>Here are some keywords that describe what I do:</b>
-      </p>
-      <p class="skills">
-        python, bash, javascript, typescript, react, groovy, erlang, java, perl,
-        apache ant, bazel, make, cmake, CI, CD, API, aws, jenkins, pipeline, job-dsl,
-        spinnaker, ansible, kubernetes, helm, docker, woodwork, masonry, printer
-        support, dog whispering, fantasy writing, hotel catering, dnd dm duty,
-        cigar connoisseur, etc.
-      </p>
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Here are some keywords that describe what I do:</h2>
+        <div class="skills">
+          <p><b>Cloud and DevOps:</b> AWS, Kubernetes, Helm, Docker, Ansible, CI/CD,
+            Jenkins, pipelines, Job DSL, Spinnaker</p>
+          <p><b>Development:</b> Python, Bash, JavaScript, TypeScript, React, Groovy,
+            Erlang, Java, Perl, APIs, Apache Ant, Bazel, Make, CMake</p>
+          <p><b>Beyond tech:</b> woodwork, masonry, printer support, dog whispering,
+            fantasy writing, hotel catering, D&amp;D DM duty, cigar connoisseur, etc.</p>
+        </div>
+      </section>
       <p class="signature">I used to have a flashier website but now that I mostly do DevOps I realized there's no need for me to
         jump hoops in javascript and css. I always appreciated simplicity. ✨</p>
       <hr />
       <footer>
-        <p><b>Get in touch</b>: <a>richard.lenkovits@gmail.com</a></p>
+        <p><b>Get in touch</b>: <button class="copy-email" type="button"
+            aria-label="Copy email address to clipboard">richard.lenkovits@gmail.com</button></p>
       </footer>
-    </div>
+    </main>
   </div>
+  <div class="copy-feedback" role="status" aria-live="polite"></div>
+  <script>
+    const emailButton = document.querySelector('.copy-email');
+    const feedback = document.querySelector('.copy-feedback');
+    let feedbackTimeout;
+
+    emailButton.addEventListener('click', async (event) => {
+      const bounds = emailButton.getBoundingClientRect();
+      const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+      const y = event.detail ? event.clientY : bounds.top;
+
+      try {
+        await navigator.clipboard.writeText(emailButton.textContent.trim());
+        feedback.textContent = 'Copied to clipboard';
+      } catch (error) {
+        feedback.textContent = 'Could not copy. Please copy the address manually.';
+      }
+
+      clearTimeout(feedbackTimeout);
+      feedback.classList.add('visible');
+      feedback.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - feedback.offsetWidth - 8))}px`;
+      feedback.style.top = `${Math.max(8, Math.min(y + 12, window.innerHeight - feedback.offsetHeight - 8))}px`;
+      feedbackTimeout = setTimeout(() => {
+        feedback.classList.remove('visible');
+        feedback.textContent = '';
+      }, 3000);
+    });
+  </script>
 </body>
 
 </html>

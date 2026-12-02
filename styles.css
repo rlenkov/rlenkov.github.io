@@ -1,12 +1,19 @@
 body {
-    background-color: #e1e1e4;
-    color: #1a1820;
+    background-color: #15131a;
+    color: #eeeaf4;
     font-family: 'Roboto', Helvetica, sans-serif;
     font-size: 1em;
+    margin: 0;
+    padding: 32px 20px;
 }
 
 h1 {
     margin-bottom: 1em;
+}
+
+h2 {
+    font-size: 1em;
+    margin-bottom: 2px;
 }
 
 p {
@@ -16,6 +23,8 @@ p {
 
 hr {
     margin-top: 40px;
+    border: 0;
+    border-top: 1px solid #51495d;
 }
 
 .content {
@@ -26,30 +35,40 @@ hr {
 
 .main {
     max-width: 415px;
+    width: 100%;
+}
+
+.profile-picture {
+    display: block;
+    width: 144px;
+    height: 144px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
 }
 
 .skills {
     font-family: 'Share Tech Mono', "Courier New", Courier, monospace;
     margin-top: 5px;
-    padding: 10px;
+    padding: 12px;
     border-radius: 10px;
-    background-color: rgb(243, 243, 243);
-    line-height: normal;
+    background-color: #282430;
 }
 
-.skills-title {
-    margin-bottom: 2px;
+.skills p {
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.skills p:last-child {
+    margin-bottom: 0;
 }
 
 .animated-hand {
     display: inline-block;
     animation: rolling-icon 2.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
 }
-
-@keyframes mymove {
-    from {top: 0px;}
-    to {top: 200px;}
-  }
 
 @keyframes rolling-icon {
     0% {
@@ -73,4 +92,47 @@ hr {
 
 .signature {
     font-size: 0.8em;
+}
+
+.copy-email {
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d3b5ff;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    user-select: text;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.copy-email:focus-visible {
+    outline: 2px solid #d3b5ff;
+    outline-offset: 3px;
+}
+
+.copy-feedback {
+    position: fixed;
+    z-index: 1;
+    max-width: calc(100vw - 32px);
+    padding: 8px 10px;
+    border: 1px solid #695b7c;
+    border-radius: 6px;
+    background: #302939;
+    color: #fff;
+    font-size: 0.85em;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.copy-feedback.visible {
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-hand {
+        animation: none;
+    }
 }
